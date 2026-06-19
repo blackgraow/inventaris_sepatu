@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/main :: layout(~{::title}, ~{::main}, ~{::script})}">
+<head>
+    <title>Stock Masuk</title>
+</head>
+<body>
+<main>
+<div class="container-fluid p-0">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Transaksi Stock Masuk</h2>
+            <p class="text-white-50 mb-0">Catat barang masuk dan perbarui stok.</p>
+        </div>
+        <a class="btn btn-accent" th:href="@{/stock-in/new}">+ Tambah Stock Masuk</a>
+    </div>
+
+    <div class="card-panel p-4">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Tanggal</th>
+                    <th>Produk</th>
+                    <th>Jumlah</th>
+                    <th>Keterangan</th>
+                    <th>Aksi</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item, i : ${stockIns.content}">
+                    <td th:text="${(stockIns.number * stockIns.size) + i.index + 1}"></td>
+                    <td th:text="${item.tanggal}"></td>
+                    <td th:text="${item.product != null ? item.product.namaSepatu : '-'}"></td>
+                    <td class="text-success fw-semibold" th:text="${item.jumlah}"></td>
+                    <td th:text="${item.keterangan}"></td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-danger" th:href="@{/stock-in/delete/{id}(id=${item.id})}" onclick="return confirm('Hapus transaksi ini?');">Hapus</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</main>
+<script></script>
+</body>
+</html>

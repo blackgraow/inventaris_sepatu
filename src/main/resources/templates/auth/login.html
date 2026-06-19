@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Inventaris Sepatu</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            min-height: 100vh;
+            color: #eff6ff;
+            background:
+                radial-gradient(circle at top, rgba(56, 189, 248, 0.08), transparent 24%),
+                linear-gradient(135deg, #07111f 0%, #0f172a 45%, #111827 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-card {
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.98), rgba(15, 23, 42, 0.98));
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 18px;
+            box-shadow: 0 18px 35px rgba(15, 23, 42, 0.35);
+        }
+        .login-card .form-label {
+            color: #dbeafe;
+        }
+        .login-card .form-control {
+            background: #0f172a;
+            border-color: rgba(148, 163, 184, 0.28);
+            color: #eff6ff;
+        }
+        .login-card .form-control::placeholder {
+            color: #64748b;
+        }
+        .login-card .form-control:focus {
+            background: #0f172a;
+            border-color: #38bdf8;
+            color: #eff6ff;
+            box-shadow: 0 0 0 .25rem rgba(56, 189, 248, 0.14);
+        }
+        .btn-accent {
+            background: linear-gradient(135deg, #38bdf8, #2563eb);
+            color: #fff;
+            border: 0;
+        }
+        .btn-accent:hover {
+            color: #fff;
+            opacity: .96;
+        }
+    </style>
+</head>
+<body>
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card login-card shadow-sm" style="width: 100%; max-width: 420px;">
+        <div class="card-body p-4">
+            <h2 class="h4 text-center mb-2 text-light">Inventaris Sepatu</h2>
+            <p class="text-white-50 text-center mb-4">Masuk sebagai admin</p>
+
+            <div th:if="${param.error}" class="alert alert-danger py-2">Username atau password salah.</div>
+            <div th:if="${param.logout}" class="alert alert-success py-2">Anda berhasil keluar.</div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="admin" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="admin123" required>
+                </div>
+                <button type="submit" class="btn btn-accent w-100">Masuk</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

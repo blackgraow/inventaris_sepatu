@@ -1,0 +1,28 @@
+<aside class="sidebar" th:fragment="sidebar">
+    <div class="brand-box">
+        <div>
+            <h3 class="brand-title">Inventaris Sepatu</h3>
+            <p class="brand-subtitle">Dashboard & modul operasional</p>
+        </div>
+    </div>
+
+    <nav class="nav-stack">
+        <a class="nav-link" th:classappend="${#httpServletRequest != null and #httpServletRequest.requestURI.startsWith('/dashboard') ? 'active' : ''}" th:href="@{/dashboard}"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a class="nav-link" th:classappend="${#httpServletRequest != null and #httpServletRequest.requestURI.startsWith('/products') ? 'active' : ''}" th:href="@{/products}"><i class="bi bi-box-seam"></i> Produk</a>
+        <a class="nav-link" th:classappend="${#httpServletRequest != null and #httpServletRequest.requestURI.startsWith('/categories') ? 'active' : ''}" th:href="@{/categories}"><i class="bi bi-tags"></i> Kategori</a>
+        <a class="nav-link" th:classappend="${#httpServletRequest != null and #httpServletRequest.requestURI.startsWith('/suppliers') ? 'active' : ''}" th:href="@{/suppliers}"><i class="bi bi-truck"></i> Supplier</a>
+        <a class="nav-link" th:classappend="${#httpServletRequest != null and #httpServletRequest.requestURI.startsWith('/stock-in') ? 'active' : ''}" th:href="@{/stock-in}"><i class="bi bi-arrow-down-circle"></i> Barang Masuk</a>
+        <a class="nav-link" th:classappend="${#httpServletRequest != null and #httpServletRequest.requestURI.startsWith('/stock-out') ? 'active' : ''}" th:href="@{/stock-out}"><i class="bi bi-arrow-up-circle"></i> Barang Keluar</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="mini-card">
+            <div class="mini-label">Status</div>
+            <strong>Online</strong>
+            <small>Admin inventory ready</small>
+        </div>
+        <form th:action="@{/logout}" method="post" class="mt-3">
+            <button type="submit" class="btn btn-outline-light btn-sm w-100">Logout</button>
+        </form>
+    </div>
+</aside>

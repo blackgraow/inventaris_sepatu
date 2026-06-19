@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/main :: layout(~{::title}, ~{::main}, ~{::script})}">
+<head>
+    <title>Dashboard Inventaris Sepatu</title>
+</head>
+<body>
+<main>
+    <section class="page-header">
+        <div>
+            <h2 class="page-title">Dashboard Inventaris</h2>
+            <p class="page-subtitle">Ringkasan stok, supplier, kategori, serta transaksi terbaru.</p>
+        </div>
+    </section>
+
+    <section class="row g-4 mb-3">
+        <article class="col-12 col-md-6 col-xl-3">
+            <div class="card-panel h-100 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <div class="mini-label">Total Produk</div>
+                        <div class="metric-value" th:text="${summary.totalProducts}">0</div>
+                    </div>
+                    <div class="stat-icon"><i class="bi bi-box-seam"></i></div>
+                </div>
+                <small class="text-white-50">Jumlah seluruh item sepatu yang tersedia.</small>
+            </div>
+        </article>
+        <article class="col-12 col-md-6 col-xl-3">
+            <div class="card-panel h-100 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <div class="mini-label">Total Supplier</div>
+                        <div class="metric-value" th:text="${summary.totalSuppliers}">0</div>
+                    </div>
+                    <div class="stat-icon"><i class="bi bi-truck"></i></div>
+                </div>
+                <small class="text-white-50">Jumlah pemasok yang terhubung ke produk.</small>
+            </div>
+        </article>
+        <article class="col-12 col-md-6 col-xl-3">
+            <div class="card-panel h-100 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <div class="mini-label">Total Kategori</div>
+                        <div class="metric-value" th:text="${summary.totalCategories}">0</div>
+                    </div>
+                    <div class="stat-icon"><i class="bi bi-tags"></i></div>
+                </div>
+                <small class="text-white-50">Kelompok produk berdasarkan tipe atau koleksi.</small>
+            </div>
+        </article>
+        <article class="col-12 col-md-6 col-xl-3">
+            <div class="card-panel h-100 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <div class="mini-label">Total Stok</div>
+                        <div class="metric-value" th:text="${summary.totalStock}">0</div>
+                    </div>
+                    <div class="stat-icon"><i class="bi bi-stack"></i></div>
+                </div>
+                <small class="text-white-50">Jumlah unit stok yang saat ini tersimpan.</small>
+            </div>
+        </article>
+    </section>
+
+    <section class="row g-4">
+        <article class="col-12 col-lg-6">
+            <div class="card-panel h-100 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="mb-1">Statistik Barang Masuk</h5>
+                        <p class="text-white-50 mb-0">Transaksi masuk hari ini: <strong th:text="${summary.stockInToday}">0</strong></p>
+                    </div>
+                    <span class="badge bg-success-subtle text-success">Live</span>
+                </div>
+                <div class="chart-box"><canvas id="stockInChart"></canvas></div>
+            </div>
+        </article>
+        <article class="col-12 col-lg-6">
+            <div class="card-panel h-100 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="mb-1">Statistik Barang Keluar</h5>
+                        <p class="text-white-50 mb-0">Transaksi keluar hari ini: <strong th:text="${summary.stockOutToday}">0</strong></p>
+                    </div>
+                    <span class="badge bg-warning-subtle text-warning">Monitor</span>
+                </div>
+                <div class="chart-box"><canvas id="stockOutChart"></canvas></div>
+            </div>
+        </article>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script th:inline="javascript">
+    const stockInChart = new Chart(document.getElementById('stockInChart'), {
+        type: 'line',
+        data: {
+            labels: /*[[${summary.chartLabels}]]*/ [],
+            datasets: [{
+                label: 'Barang Masuk',
+                data: /*[[${summary.stockInSeries}]]*/ [],
+                borderColor: '#22c55e',
+                backgroundColor: 'rgba(34, 197, 94, 0.16)',
+                fill: true,
+                tension: 0.35,
+                pointRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#e5eefb' } } },
+            scales: { x: { ticks: { color: '#bfdbfe' }, grid: { color: 'rgba(148, 163, 184, 0.12)' } }, y: { ticks: { color: '#bfdbfe' }, grid: { color: 'rgba(148, 163, 184, 0.12)' } } }
+        }
+    });
+
+    const stockOutChart = new Chart(document.getElementById('stockOutChart'), {
+        type: 'bar',
+        data: {
+            labels: /*[[${summary.chartLabels}]]*/ [],
+            datasets: [{
+                label: 'Barang Keluar',
+                data: /*[[${summary.stockOutSeries}]]*/ [],
+                backgroundColor: 'rgba(56, 189, 248, 0.75)',
+                borderColor: 'rgba(56, 189, 248, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#e5eefb' } } },
+            scales: { x: { ticks: { color: '#bfdbfe' }, grid: { color: 'rgba(148, 163, 184, 0.12)' } }, y: { ticks: { color: '#bfdbfe' }, grid: { color: 'rgba(148, 163, 184, 0.12)' } } }
+        }
+    });
+</script>
+</body>
+</html>
