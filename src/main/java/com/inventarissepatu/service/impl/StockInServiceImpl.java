@@ -39,6 +39,7 @@ public class StockInServiceImpl implements StockInService {
     }
 
     @Override
+    @Transactional
     public void deleteById(Long id) {
         StockIn stockIn = stockInRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Transaksi masuk tidak ditemukan"));

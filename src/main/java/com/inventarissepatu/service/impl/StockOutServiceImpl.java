@@ -38,6 +38,7 @@ public class StockOutServiceImpl implements StockOutService {
     }
 
     @Override
+    @Transactional
     public void deleteById(Long id) {
         StockOut stockOut = stockOutRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Transaksi keluar tidak ditemukan"));
